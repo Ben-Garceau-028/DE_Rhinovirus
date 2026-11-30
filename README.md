@@ -91,9 +91,10 @@ All outputs go to `OUTPUT_FOLDER` (`Dif_Exp_Results/`): results, significant, up
 Helling et al. (2020) reported 4,645 RV-responsive genes in non-asthma cells (9 donors in triplicate, STAR + limma-voom, paired design), with antiviral, inflammatory (JAK-STAT, NF-κB, TNF) and apoptosis pathways enriched. We recover the same interferon and inflammatory response but far fewer genes, as expected from six triplicate cultures, no donor pairing and a different pipeline. Because replicates are cultures rather than individuals, results shouldn't be generalized across people, and borderline p-values are likely optimistic. Only non-asthma samples at one time point were analyzed.
 
 ## References
-- Helling BA, et al. *Communications Biology* 3, 678 (2020). doi:[10.1038/s42003-020-01411-4](https://doi.org/10.1038/s42003-020-01411-4)
-- Ewels PA, et al. nf-core. *Nature Biotechnology* 38, 276–278 (2020)
-- Patro R, et al. Salmon. *Nature Methods* 14, 417–419 (2017)
-- Love MI, Huber W, Anders S. DESeq2. *Genome Biology* 15, 550 (2014); [PyDESeq2](https://github.com/owkin/PyDESeq2)
-- Fang Z, et al. GSEApy. *Bioinformatics* 39, btac757 (2023)
-- Liberzon A, et al. MSigDB Hallmark. *Cell Systems* 1, 417–425 (2015)
+Crystal, R. G., Randell, S. H., Engelhardt, J. F., Voynow, J., & Sunday, M. E. (2008). Airway epithelial cells: current concepts and challenges. Proceedings of the American Thoracic Society, 5(7), 772–777. https://doi.org/10.1513/pats.200805-041HR
+Helling, B. A., Sobreira, D. R., Hansen, G. T., Sakabe, N. J., Luo, K., Billstrand, C., Laxman, B., Nicolae, R. I., Nicolae, D. L., Bochkov, Y. A., Gern, J. E., Nobrega, M. A., White, S. R., & Ober, C. (2020). Altered transcriptional and chromatin responses to rhinovirus in bronchial epithelial cells from adults with asthma. Communications biology, 3(1), 678. https://doi.org/10.1038/s42003-020-01411-4
+Aneas, I., Decker, D. C., Howard, C. L., Sobreira, D. R., Sakabe, N. J., Blaine, K. M., Stein, M. M., Hrusch, C. L., Montefiori, L. E., Tena, J., Magnaye, K. M., Clay, S. M., Gern, J. E., Jackson, D. J., Altman, M. C., Naureckas, E. T., Hogarth, D. K., White, S. R., Gomez-Skarmeta, J. L., Schoetler, N., … Nóbrega, M. A. (2021). Asthma-associated genetic variants induce IL33 differential expression through an enhancer-blocking regulatory region. Nature communications, 12(1), 6115. https://doi.org/10.1038/s41467-021-26347-z
+Mol, J., Volckmann, R., Ravi, A., Ravanetti, L., Calame, W., McKay, S., Albers, R., Koster, J., & Lutter, R. (2026). Temporal Nasal Epithelial Gene Expression Patterns in Healthy Individuals Infected With Rhinovirus-16, and Its Modulation by Carrot Rhamnogalacturonan-I. Journal of medical virology, 98(4), e70914. https://doi.org/10.1002/jmv.70914
+Pelka K, Latz E. IRF5, IRF8, and IRF7 in human pDCs - the good, the bad, and the insignificant? Eur J Immunol. 2013 Jul;43(7):1693-7. doi: 10.1002/eji.201343739. PMID: 23828296.
+Patro, R., Duggal, G., Love, M. et al. Salmon provides fast and bias-aware quantification of transcript expression. Nat Methods 14, 417–419 (2017). https://doi.org/10.1038/nmeth.4197
+
