@@ -2,7 +2,7 @@
 
 A reanalysis of GEO [GSE152547](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152547): primary bronchial epithelial cells from non-asthma controls, infected with rhinovirus (RV-A16) or treated with vehicle (PBS) for 24 h. Reads were processed with **nf-core/rnaseq** (Salmon); downstream analysis uses **PyDESeq2** and **GSEApy**. All paths and settings live in one config file, so the scripts can be reused on other nf-core/rnaseq datasets.
 
-##Data
+## Data
 
 Six runs, triplicate cultures per condition:
 
