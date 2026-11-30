@@ -66,7 +66,7 @@ pd.DataFrame(comparisons, columns=["exp", "control"]).to_csv(config["COMPARISONS
 print("Comparisons: " + str(comparisons))
 
 
-#fit DESeq2 once
+# DESeq2
 #model formula: extra covariates first, the group last, e.g. "~donor + group"
 #the model uses ALL samples and groups, so every comparison shares the same normalization and dispersions
 formula = "~" + " + ".join(config["COVARIATES"] + [group_col])
@@ -86,7 +86,7 @@ for exp, control in comparisons:
     results = stats.results_df
     results.insert(0, "gene_name", gene_names.reindex(results.index))
     results = results.sort_values("padj")
-#significant genes, split by direction
+#significant genes, split by regulation direction
     sigResults = results[results["padj"] < config["PADJ_CUTOFF"]]
     upregulated = sigResults[sigResults["log2FoldChange"] > 0]
     downregulated = sigResults[sigResults["log2FoldChange"] < 0]

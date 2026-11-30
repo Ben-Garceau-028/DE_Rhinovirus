@@ -13,14 +13,17 @@ config = runpy.run_path(sys.argv[1])
 log_counts = pd.read_csv(config["LOG_COUNTS_FILE"], index_col=0)
 design = pd.read_csv(config["DESIGN_FILE"], index_col=0)   #first column = sample IDs
 comparisons = pd.read_csv(config["COMPARISONS_FILE"])
-#group column: the one named in config.py, or the first column after the sample IDs
+#group column
+# the one named in config.py, or the first column after the sample IDs
 group_col = config["GROUP_COLUMN"] or design.columns[0] #incase the user does not automatically upload a design file
-#one color per group: automatic palette, then any colors fixed in config.py
+#one color per group
+    #automatic palette,
+#Also set color pallette in config.py before running
 groups = list(design[group_col].unique())
 colors = dict(zip(groups, sns.color_palette(config["PALETTE"], len(groups)).as_hex()))
 colors.update(config["GROUP_COLORS"])
 def draw_heatmap(genes, samples, show_names, height, title, out_file):
-#z-score the chosen genes across the chosen samples and save a clustered heatmap
+#calculate z score for the chosen genes across the samples and save a clustered heatmap
     data = log_counts.loc[genes.index, samples]
     if show_names:
         data.index = genes["gene_name"]
@@ -37,7 +40,9 @@ for exp, control in zip(comparisons["exp"], comparisons["control"]):#uses compar
     results = pd.read_csv(os.path.join(config["OUTPUT_FOLDER"], "results_" + name + ".csv"),
                           index_col="gene_id").sort_values("padj")
     sig = results[results["padj"] < config["PADJ_CUTOFF"]]
-#columns: control samples, then experimental samples (or every sample, grouped, if HEATMAP_ALL_SAMPLES)
+#columns
+    #control samples
+    #experimental samples
     shown_groups = [control, exp]
     if config["HEATMAP_ALL_SAMPLES"]:
         shown_groups = shown_groups + [g for g in groups if g not in shown_groups]

@@ -6,12 +6,12 @@
     #DifferentialExp.py -> Heatmaps.py, Volcano.py, PCA.py, PCA_genes.py, GSEA.py
 #Only the two input files are required. Everything else is detected from the data
 #unless you fill it in.
-
 #set COUNTS_FILE and DESIGN_FILE
     #pass that file to each script.
 #input files
     #gene count table from nf-core/rnaseq (Salmon): columns gene_id, gene_name, then one column per sample
-    #.tsv/.txt files are read as tab-separated, .csv files as comma-separated
+    #.tsv and trext files are read as tab-separated
+#csv files as comma-separated
 COUNTS_FILE = "salmon.merged.gene_counts_length_scaled.csv"
 #design file:
     #first column = sample IDs (matching the count file's column headers),
@@ -20,18 +20,17 @@ COUNTS_FILE = "salmon.merged.gene_counts_length_scaled.csv"
 DESIGN_FILE = "design.csv" #must have a design file that has a column for samples (i.e. SRR12021329) and a group column(Control_VEH)
 GROUP_COLUMN = "group"
 #extra design columns to account for in the model, e.g. ["donor"] or ["batch"]
-#[] = model is ~group;  ["donor"] = model is ~donor + group
-COVARIATES = []
+COVARIATES = [] #basically just allows for different conditions
 #which comparisons to run; each comparison is [experimental group, control group]
-#  "reference": every group compared against REFERENCE_GROUP (default)
-#  "all": everey possible pair of groups
-#a list of pairs:[["Treated", "Untreated"], ["Treated2", "Untreated"]]
-COMPARISONS = [["Control_RV", "Control_VEH"]]
-#control group for "reference"; None = the first group listed in the design file
-REFERENCE_GROUP = "Control_VEH"
+    #"reference": every group compared against REFERENCE_GROUP (default)
+    #"all": everey possible pair of groups
 
-#group colors picked automatically from seaborn...standardized across visuals for any number of groups
-#to fix a group's color, add it here, e.g. {"Untreated": "grey", "Treated": "firebrick"}
+#a list of pairs:[["Treated", "Untreated"], ["Treated2", "Untreated"]]
+COMPARISONS = [["Control_RV", "Control_VEH"]] #changeable as these are specific for this analysis
+#control group for "reference"; None = the first group listed in the design file
+REFERENCE_GROUP = "Control_VEH" # because we are looking at differential expression not a refernece genome alignment
+#group colors picked automatically from seaborn...
+#standardized across visuals for any number of groups
 PALETTE = "tab10"
 GROUP_COLORS = {"Control_VEH": "grey", "Control_RV": "firebrick"}
 OUTPUT_FOLDER = "Dif_Exp_Results"

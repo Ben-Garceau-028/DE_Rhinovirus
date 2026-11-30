@@ -23,15 +23,13 @@ palette.update(config["GROUP_COLORS"])
     #if wanting to use only the most variable
         #top =  log_counts.loc[log_counts.var(axis=1).nlargest(config["PCA_TOP_GENES"]).index].t
 top = log_counts.T
-#PC1, PC2 and PC3 for each sample
-pca = PCA(n_components=3)#1 2 and 3 pcas
-coords = pd.DataFrame(pca.fit_transform(top), index=top.index, columns=["PC1", "PC2", "PC3"])
+#PC1, PC2  for each sample
+pca = PCA(n_components=2)#1 2 pcas
+coords = pd.DataFrame(pca.fit_transform(top), index=top.index, columns=["PC1", "PC2"])
 coords[group_col] = design.loc[coords.index, group_col]
 percent = pca.explained_variance_ratio_ * 100
 coords.to_csv(os.path.join(config["OUTPUT_FOLDER"], "pca_coordinates.csv"))
-#one plot per 2s of components
-#simple for loop which does both PCA
-for x, y in [("PC1", "PC2"), ("PC2", "PC3")]:
+for x, y in [("PC1", "PC2")]:
     plt.figure()
     sns.scatterplot(data=coords, x=x, y=y, hue=group_col, hue_order=groups, palette=palette,
                     s=100, edgecolor="black")

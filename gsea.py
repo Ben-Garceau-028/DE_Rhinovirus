@@ -8,21 +8,19 @@ import pandas as pd
 #same configuration as previous files
 config = runpy.run_path(sys.argv[1])
 #Saves a table of every pathway, a bar chart of the significant ones, and a classic
-    #enrichment plot (running score, gene hits, ranked list) for the top up and down regulated pathways
-        #NES > 0 = pathway up regulates in the experimental group
+        #Normaleized Enrichment scor > 0 = pathway up regulates in the experimental group
         #NES < 0 = pathway down regulated
 comparisons = pd.read_csv(config["COMPARISONS_FILE"])
     #comparisons simply allocates groups to exp or control
-
 #will provide a ranking of all genes in the terminal
 for exp, control in zip(comparisons["exp"], comparisons["control"]):
     name = exp + "_vs_" + control
-    print("\n========== " + name + " ==========")
+    print("\n------ " + name + "-------")
     results = pd.read_csv(os.path.join(config["OUTPUT_FOLDER"], "results_" + name + ".csv"), index_col="gene_id")
     #stat = log2FoldChange / its standard error, so it combines direction and confidence
+        #essentially the main ranking we use
     #does not use a padj cutoff here
 #GSEA looks for  small changes in the same direction
-
 #data cleaning/dropping
     ranking = results.dropna(subset=["stat", "gene_name"])#drop untested genes and genes with no name
     ranking = ranking.drop_duplicates(subset="gene_name")#one value per gene name
@@ -73,7 +71,8 @@ for exp, control in zip(comparisons["exp"], comparisons["control"]):
         #the ranking metric (DESeq2 stat) for every gene, most up on the left
         axes = gp.gseaplot(term=term, hits=res["hits"], nes=res["nes"], pval=res["pval"], fdr=res["fdr"],
                            RES=res["RES"], rank_metric=gsea.ranking, pheno_pos=exp, pheno_neg=control)
-        #file name: the pathway name with anything but letters and digits replaced by _
+        #this just helps clean the filename to make it easily savable and recduce errors
+            #essentially gettting rid of any characters that may cause issues when reading in the file
         safe_term = re.sub(r"[^A-Za-z0-9]+", "_", term).strip("_")
         out_file = os.path.join(config["OUTPUT_FOLDER"], "gsea_plot_" + name + "_" + safe_term + ".png")
         axes[0].figure.savefig(out_file, dpi=200, bbox_inches="tight")

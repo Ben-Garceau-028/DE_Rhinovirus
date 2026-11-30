@@ -8,15 +8,18 @@ import pandas as pd
 config = runpy.run_path(sys.argv[1])
 #Run after DifferentialExp.py
 #one volcano plot per comparison
-#x = log2 fold change (left = down in experimental group, right = up)
-#y = -log10 padj (higher = more confident)
+#x
+# log2 fold change (left = down in experimental group, right = up)
+#y
+# -log10 padj (higher = more confident)
 comparisons = pd.read_csv(config["COMPARISONS_FILE"])
 for exp, control in zip(comparisons["exp"], comparisons["control"]):
     name = exp + "_vs_" + control
-    #drop genes DESeq2 couldn't test (padj = NaN), sort most significant first
+    #drop genes DESeq2 couldn't test (padj = NaN)
+    # Sort most significant first
     results = pd.read_csv(os.path.join(config["OUTPUT_FOLDER"], "results_" + name + ".csv"),
                           index_col="gene_id").dropna(subset=["padj"]).sort_values("padj")
-    #-log10 turns small p-values into big numbers (0.05 -> 1.3, 1e-10 -> 10)
+    #-log10 turns small p-values into big numbers so as they get bigger, confidence increases, easier to interpet
 #clip stops padj = 0 from becoming infinity
     results["neglog10padj"] = -np.log10(results["padj"])
     #split into the same three groups as DifferentialExp.py
